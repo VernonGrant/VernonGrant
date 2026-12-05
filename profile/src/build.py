@@ -16,8 +16,8 @@ GH = 'https://github.com/VernonGrant/'
 HEAD = ['Engineer was the job title.', 'Making was always the job.']
 INTRO = ('I’ve been making software since 2013, most of it for the love of it: Emacs packages, '
          'colour themes, small C tools, a podcast about Emacs. In 2026 the way I work changed. '
-         'AI agents write most of the code now. What’s left is what mattered all along: deciding '
-         'what’s worth making, and not letting it go until it’s great.')
+         'AI agents write all the code now. What’s left is the part that always mattered: deciding '
+         'what’s worth making, and refusing to ship it until it’s great.')
 # Steve Jobs, verbatim from book.stevejobsarchive.com. Lines are broken by hand to fit QW at 25px
 # Plex Serif Light Italic; re-break them (and re-subset the fonts) if the words change.
 QUOTE = [['There’s lots of ways to be, as a person. And some people',
@@ -34,7 +34,7 @@ QUOTE = [['There’s lots of ways to be, as a person. And some people',
           'what’s really important to us.']]
 QUOTE_STRONG = ['make something wonderful', 'and put it out there.']   # set in the heavier italic
 QUOTE_BY = 'Steve Jobs · Apple employee meeting · October 23, 2007'
-S1 = ('2013–2025', 'Tools I wanted to exist. Every line typed myself.')
+S1 = ('2013–2025', 'Tools I wanted to exist.')
 S2 = ('Made with agents', '2026 →', 'Agents write the code. Everyone has agents. Where’s the moat?')
 
 # Made by hand: (drawing key, year, name, stars, description)
@@ -388,9 +388,9 @@ for key, tr, title, tright, desc in PAST:
 # emphasis (applied to the README only; the source strings stay plain)
 EMPH_INTRO = [('for the love of it', '<b>for the love of it</b>'),
               ('In 2026 the way I work changed.', '<em>In 2026 the way I work changed.</em>'),
-              ('deciding what’s worth making, and not letting it go until it’s great.',
-               '<b>deciding what’s worth making, and not letting it go until it’s great.</b>')]
-EMPH_S1 = [('Every line typed myself.', '<em>Every line typed myself.</em>')]
+              ('deciding what’s worth making, and refusing to ship it until it’s great.',
+               '<b>deciding what’s worth making, and refusing to ship it until it’s great.</b>')]
+EMPH_S1 = []
 EMPH_S2 = [('Everyone has agents.', '<em>Everyone has agents.</em>'), ('Where’s the moat?', '<b>Where’s the moat?</b>')]
 EMPH_DESC = {
     'break': [('My first public project.', '<em>My first public project.</em>')],
