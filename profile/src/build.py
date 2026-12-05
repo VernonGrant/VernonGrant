@@ -18,8 +18,24 @@ INTRO = ('I’ve been making software since 2013, most of it for the love of it:
          'colour themes, small C tools, a podcast about Emacs. In 2026 the way I work changed. '
          'AI agents write most of the code now. What’s left is what mattered all along: deciding '
          'what’s worth making, and not letting it go until it’s great.')
-S1 = ('Made by hand', '2013–2025', 'Tools I wanted to exist. Every line typed myself.')
-S2 = ('Made with agents', '2026 →', 'Agents write the lines. I decide what gets made, and hold it to a high standard.')
+# Steve Jobs, verbatim from book.stevejobsarchive.com. Lines are broken by hand to fit QW at 25px
+# Plex Serif Light Italic; re-break them (and re-subset the fonts) if the words change.
+QUOTE = [['There’s lots of ways to be, as a person. And some people',
+          'express their deep appreciation in different ways. But one',
+          'of the ways that I believe people express their appreciation',
+          'to the rest of humanity is to make something wonderful',
+          'and put it out there.'],
+         ['And you never meet the people. You never shake their hands.',
+          'You never hear their story or tell yours. But somehow,',
+          'in the act of making something with a great deal of care',
+          'and love, something’s transmitted there. And it’s a way',
+          'of expressing to the rest of our species our deep appreciation.',
+          'So we need to be true to who we are and remember',
+          'what’s really important to us.']]
+QUOTE_STRONG = ['make something wonderful', 'and put it out there.']   # set in the heavier italic
+QUOTE_BY = 'Steve Jobs · Apple employee meeting · October 23, 2007'
+S1 = ('2013–2025', 'Tools I wanted to exist. Every line typed myself.')
+S2 = ('Made with agents', '2026 →', 'Agents write the code. Everyone has agents. Where’s the moat?')
 
 # Made by hand: (drawing key, year, name, stars, description)
 PAST = [
@@ -41,24 +57,21 @@ PAST_LINKS = {'break': 'break', 'animations': 'effective-code-animations-engine'
               'abbrev': 'abbreviate.el', 'themes': 'think-theme.el', 'jsn': 'jsn.c', 'podcast': 'discovering-emacs',
               'markup': 'guile-markup', 'boards': 'math-boards'}
 PRIVATE = {'animations', 'blkh', 'boards'}   # private repos: never link them
-# Made with agents: (drawing key, status, name, year, description, link)
-FUT = [
-    ('cockpit', 'In use', 'Agent cockpit', '', 'Several Claude Code agents running side by side in Emacs, with one overview of all of them.', None),
-    ('mirror', 'In use', 'agent-mirror', '', 'Every running agent on my phone: read, prompt, approve, start and stop.', None),
-    ('notes', 'In use', 'notes-mirror', '', 'My project notes on my phone, saved back through Emacs.', None),
-    ('reviewer', 'In use', 'reviewer', '', 'Turns AI explanations of code into readable pages, with the real code beside them.', None),
-    ('think', 'Ongoing', 'think-theme.el', '2026', 'Still being refined. Continues 008.', GH + 'think-theme.el'),
-]
 
 # ---------- svg ----------
-FONTS = {'m4': ('IBM Plex Mono', FONT, 400)}
+SRC = FONT.parent   # Plex Serif subsets: only the characters of QUOTE and QUOTE_BY
+FONTS = {'m4': ('IBM Plex Mono', FONT, 400, 'normal'),
+         's3i': ('IBM Plex Serif', SRC / 'ibm-plex-serif-300i.woff2', 300, 'italic'),
+         's4i': ('IBM Plex Serif', SRC / 'ibm-plex-serif-400i.woff2', 400, 'italic'),
+         's4': ('IBM Plex Serif', SRC / 'ibm-plex-serif-400.woff2', 400, 'normal')}
 
 def fontface(keys):
     out = ''
     for k in keys:
-        fam, path, w = FONTS[k]
+        fam, path, w, st = FONTS[k]
         b = base64.b64encode(path.read_bytes()).decode()
-        out += f"@font-face{{font-family:'{fam}';font-weight:{w};src:url(data:font/woff2;base64,{b}) format('woff2')}}"
+        out += (f"@font-face{{font-family:'{fam}';font-weight:{w};font-style:{st};"
+                f"src:url(data:font/woff2;base64,{b}) format('woff2')}}")
     return out
 
 CSS = """
@@ -89,6 +102,7 @@ def write(name, s):
 
 # ---------- drawings (plate 400 x 232, origin top-left) ----------
 PW, PH = 400, 232
+SIZE = {'ask': (800, 464)}   # plates that aren't PW x PH
 def L(x1, y1, x2, y2, c='s'): return f'<line class="{c}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>'
 def R(x, y, w, h, c='s', rx=0): return f'<rect class="{c}" x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}"/>'
 def C(x, y, r, c='s'): return f'<circle class="{c}" cx="{x}" cy="{y}" r="{r}"/>'
@@ -263,99 +277,35 @@ def d_boards():
         o += C(x, round(176 - xx * xx * 7.5, 1), 3.5, 'ink')
     return o
 
-def d_cockpit():
-    o = R(72, 32, 256, 168, 'bg') + R(72, 32, 256, 168)
-    rows = [(32, 20, 'o'), (52, 108, 'f'), (160, 20, 'd'), (180, 20, 'w')]
-    for y, h, st in rows:
-        if y > 32: o += L(72, y, 328, y)
-        cy = y + 10
-        if st == 'f':
-            o += L(72, y, 328, y)
-            for i, w in enumerate([150, 120, 180, 90, 160, 110]):
-                o += L(90, y + 18 + i * 14, 90 + w, y + 18 + i * 14, 'sm')
-            o += R(90, y + 96, 7, 2, 'ink')
-            continue
-        o += R(72, y, 256, h, 'pl') + R(72, y, 256, h)
-        if st == 'o': o += C(86, cy, 3.5, 's')
-        if st == 'w': o += C(86, cy, 3.5, 'ink')
-        if st == 'd': o += C(86, cy, 3.5, 's') + C(86, cy, 1.5, 'ink')
-        o += L(98, cy, 98 + {'o': 90, 'd': 130, 'w': 110}[st], cy, 'sm')
-    return o
-
-def d_mirror():
-    o = R(56, 44, 168, 144)
-    ys = [44, 80, 116, 152]
-    for i, y in enumerate(ys):
-        if i: o += L(56, y, 224, y)
-        o += C(70, y + 18, 3.5, 'ink' if i == 1 else 's')
-        o += L(82, y + 18, 82 + [90, 120, 70, 104][i], y + 18, 'sm')
-    o += R(284, 40, 64, 152, 's', 10)
-    for i in range(4):
-        y = 62 + i * 28
-        o += R(294, y, 44, 20, 's', 2)
-        o += C(301, y + 10, 2, 'ink' if i == 1 else 's')
-        o += P(f'M 224 {ys[i] + 18} C 254 {ys[i] + 18} 262 {y + 10} 294 {y + 10}', 'sm')
-    return o
-
-def d_notes():
-    o = R(60, 52, 10, 10, 'ink')
-    o += L(65, 62, 65, 172)
-    for y in (84, 150):
-        o += L(65, y, 92, y) + R(92, y - 5, 10, 10, 's')
-    o += L(97, 89, 97, 128)
-    for y in (106, 128):
-        o += L(97, y, 124, y) + R(124, y - 4, 24, 8, 'ink' if y == 106 else 's')
-    o += L(97, 155, 97, 172) + L(97, 172, 124, 172) + R(124, 168, 24, 8, 's')
-    o += R(264, 40, 76, 152, 's', 10)
-    for i, w in enumerate([40, 52, 30, 50, 44, 26]):
-        o += L(276, 66 + i * 14, 276 + w, 66 + i * 14, 'sm')
-    o += R(276, 160, 52, 20, 's', 2)
-    o += L(152, 100, 252, 100) + P('M 246 96 L 252 100 L 246 104', 's')
-    o += L(160, 112, 252, 112, 'sm') + P('M 166 108 L 160 112 L 166 116', 'sm')
-    return o
-
-def d_reviewer():
-    o = R(60, 40, 120, 8, 'ink')
-    for i, w in enumerate([120, 104, 116, 60, 120, 92, 110, 72]):
-        y = 64 + i * 15
-        o += L(60, y, 60 + w, y, 'sm')
-    o += R(60, 107, 60, 4, 'ink')
-    o += R(212, 36, 128, 160)
-    for i, (ind, w) in enumerate([(0, 70), (10, 60), (10, 84), (20, 50), (20, 66), (10, 30), (0, 10), (0, 74), (10, 56)]):
-        y = 54 + i * 16
-        o += L(220, y, 226, y, 'sm')
-        o += L(236 + ind, y, 236 + ind + w, y, 'sm' if not 2 <= i <= 4 else 's')
-    o += P('M 340 80 H 346 V 126 H 340', 's') if False else ''
-    o += R(232, 80, 104, 46, 'sd')
-    o += P('M 120 109 H 196 V 103 H 232', 'sm')
-    return o
-
-def d_think():
-    o = ''; n = 9; s = 30; x0 = 200 - n * s / 2
-    cls = ['g5', 'g5', 'g4', 'g4', 'g4', 'g3', 'g3', 'g3', 'g2']
-    for i, c in enumerate(cls):
-        o += R(x0 + i * s, 70, s, 56, c)
-    o += R(x0 + 4 * s, 64, s, 68, 's')
-    for i in range(n * 3 + 1):
-        x = x0 + i * s / 3
-        o += L(x, 150, x, 150 + (10 if i % 3 == 0 else 5), 's' if i % 3 == 0 else 'sm')
-    o += L(x0, 150, x0 + n * s, 150, 'sm')
-    o += P(f'M {x0 + 4.5 * s - 5} 172 L {x0 + 4.5 * s} 166 L {x0 + 4.5 * s + 5} 172', 's')
+def d_ask():
+    # a geometric question mark on an 800 x 464 plate: a three-quarter ring, a stem dropped
+    # from its lowest point, and a dot, with the construction lines left in
+    cx, cy, r, t = 400, 150, 80, 14          # bowl centre, centre-line radius, half the stroke
+    ro, ri = r + t, r - t
+    o = C(cx, cy, r, 'sf') + L(cx - 120, cy, cx + 120, cy, 'sf') + L(cx, 34, cx, 400, 'sf')
+    o += L(cx - 6, cy, cx + 6, cy, 'sm') + L(cx, cy - 6, cx, cy + 6, 'sm')
+    o += P(f'M {cx - ro} {cy} A {ro} {ro} 0 1 1 {cx} {cy + ro} L {cx} {cy + ri} '
+           f'A {ri} {ri} 0 1 0 {cx - ri} {cy} Z', 'ink')
+    o += R(cx - t, cy + ri, 2 * t, 300 - cy - ri, 'ink')
+    o += C(cx, 360, t + 2, 'ink') + C(cx, 360, t + 14, 'sf')
+    o += L(cx - 150, 56, cx + 150, 56, 'sf') + L(cx - 150, 376, cx + 150, 376, 'sm')   # cap height, baseline
+    for y in (56, 376):
+        o += L(cx + 160, y, cx + 176, y, 's')
+    o += L(cx + 168, 56, cx + 168, 376, 'sm')   # height dimension
     return o
 
 
 DRAW = {'break': d_break, 'animations': d_animations, 'blkh': d_blkh, 'manual': d_manual, 'keys': d_keys,
         'sidekick': d_sidekick, 'abbrev': d_abbrev, 'themes': d_themes, 'jsn': d_jsn, 'podcast': d_podcast,
-        'markup': d_markup, 'boards': d_boards, 'cockpit': d_cockpit, 'mirror': d_mirror, 'notes': d_notes,
-        'reviewer': d_reviewer, 'think': d_think}
+        'markup': d_markup, 'boards': d_boards, 'ask': d_ask}
 
 
 # ---------- spiral engraving (after the profile portrait) ----------
 SP = 3.8                      # distance between turns
 FOCUS = {'blkh': (200, 116), 'keys': (140, 87), 'sidekick': (143, 102), 'abbrev': (200, 116),
-         'animations': (330, 120), 'jsn': (86, 116), 'think': (200, 98), 'mirror': (200, 116)}
-def spiral(cx, cy):
-    far = max(math.hypot(cx - x, cy - y) for x in (0, PW) for y in (0, PH)) + SP
+         'animations': (330, 120), 'jsn': (86, 116), 'ask': (400, 150)}
+def spiral(cx, cy, w=PW, h=PH):
+    far = max(math.hypot(cx - x, cy - y) for x in (0, w) for y in (0, h)) + SP
     n = int(2 * far / SP) + 2
     d = f'M {cx + SP / 2:.1f} {cy}'
     for k in range(1, n):
@@ -369,12 +319,13 @@ def engrave(key):
     shapes = re.sub(r'<text[^>]*>.*?</text>', '', art)
     texts = ''.join(re.findall(r'<text[^>]*>.*?</text>', art))
     texts = re.sub(r'class="m ', 'class="m tx ', texts)
-    cx, cy = FOCUS.get(key, (200, 116))
-    sp = spiral(cx, cy)
-    box = f'maskUnits="userSpaceOnUse" x="0" y="0" width="{PW}" height="{PH}"'
-    o = f'<defs><clipPath id="cp"><rect width="{PW}" height="{PH}"/></clipPath>'
-    o += f'<mask id="ma" {box}><rect width="{PW}" height="{PH}" fill="#000"/><g class="mA">{shapes}</g></mask>'
-    o += f'<mask id="mb" {box}><rect width="{PW}" height="{PH}" fill="#000"/><g class="mB">{shapes}</g></mask>'
+    w, h = SIZE.get(key, (PW, PH))
+    cx, cy = FOCUS.get(key, (w // 2, h // 2))
+    sp = spiral(cx, cy, w, h)
+    box = f'maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}"'
+    o = f'<defs><clipPath id="cp"><rect width="{w}" height="{h}"/></clipPath>'
+    o += f'<mask id="ma" {box}><rect width="{w}" height="{h}" fill="#000"/><g class="mA">{shapes}</g></mask>'
+    o += f'<mask id="mb" {box}><rect width="{w}" height="{h}" fill="#000"/><g class="mB">{shapes}</g></mask>'
     o += f'<path id="sp" d="{sp}"/></defs>'
     o += '<g clip-path="url(#cp)">'
     o += '<use href="#sp" class="sp0"/>'
@@ -385,8 +336,45 @@ def engrave(key):
 
 
 def plate(key):
-    b = f'<rect class="pl" width="{PW}" height="{PH}"/><g>{engrave(key)}</g>'
-    return svg(PW, PH, b, ['m4'] if key == 'abbrev' else [])
+    w, h = SIZE.get(key, (PW, PH))
+    b = f'<rect class="pl" width="{w}" height="{h}"/><g>{engrave(key)}</g>'
+    return svg(w, h, b, ['m4'] if key == 'abbrev' else [])
+
+# ---------- the quote (type only, transparent, one file per GitHub theme) ----------
+QW = 760
+QTHEME = {'light': ('#1a1a19', '#8a857a'), 'dark': ('#e6e1d3', '#8f8a7e')}   # ink, muted
+
+def quote(theme):
+    ink, mu = QTHEME[theme]
+    x0, lead, y = 96, 38, 72
+    css = (f"text{{font-family:'IBM Plex Serif',Georgia,serif;font-kerning:normal}}"
+           f".q{{fill:{ink};font-size:25px;font-style:italic;font-weight:300}}.q .k{{font-weight:400}}"
+           f".mu{{fill:{mu}}}.by{{font-size:14px;letter-spacing:.04em}}")
+    o = f'<text class="mu" x="36" y="122" font-size="112">“</text>'
+    strong = list(QUOTE_STRONG)
+    for p, lines in enumerate(QUOTE):
+        if p: y += 16
+        for line in lines:
+            t = html.escape(line, quote=False)
+            if strong and strong[0] in line:
+                s = html.escape(strong.pop(0), quote=False)
+                t = t.replace(s, f'<tspan class="k">{s}</tspan>', 1)
+            o += f'<text class="q" x="{x0}" y="{y}">{t}</text>'
+            y += lead
+    assert not strong, strong
+    y += 12
+    o += f'<line x1="{x0}" y1="{y - 5}" x2="{x0 + 28}" y2="{y - 5}" stroke="{mu}" stroke-width="1"/>'
+    o += f'<text class="mu by" x="{x0 + 40}" y="{y}">{html.escape(QUOTE_BY)}</text>'
+    h = y + 44
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{QW}" height="{h}" viewBox="0 0 {QW} {h}">'
+            f'<style>{fontface(["s3i", "s4i", "s4"])}{css}</style>{o}</svg>')
+
+for theme in QTHEME:
+    write(f'quote-{theme}.svg', quote(theme))
+QUOTE_ALT = '“' + ' '.join(' '.join(p) for p in QUOTE) + '” — ' + QUOTE_BY
+
+write('next.svg', plate('ask'))
+
 
 items = []   # (section, num, file, meta, title, link, desc)
 n = 0
@@ -395,11 +383,6 @@ for key, tr, title, tright, desc in PAST:
     write(fn, plate(key))
     meta = ' · '.join(x for x in (num, tr, tright.replace(' ★', ' ★') if tright else '') if x)
     items.append(('hand', num, fn, meta, title, None if key in PRIVATE else GH + PAST_LINKS[key], desc))
-for key, tr, title, tright, desc, link in FUT:
-    n += 1; num = f'{n:03d}'; fn = f'{num}-{key}.svg'
-    write(fn, plate(key))
-    meta = ' · '.join(x for x in (num, tright, tr) if x)
-    items.append(('agents', num, fn, meta, title, link, desc))
 
 
 # emphasis (applied to the README only; the source strings stay plain)
@@ -408,15 +391,11 @@ EMPH_INTRO = [('for the love of it', '<b>for the love of it</b>'),
               ('deciding what’s worth making, and not letting it go until it’s great.',
                '<b>deciding what’s worth making, and not letting it go until it’s great.</b>')]
 EMPH_S1 = [('Every line typed myself.', '<em>Every line typed myself.</em>')]
-EMPH_S2 = [('I decide what gets made', '<b>I decide what gets made</b>'), ('a high standard', '<em>a high standard</em>')]
+EMPH_S2 = [('Everyone has agents.', '<em>Everyone has agents.</em>'), ('Where’s the moat?', '<b>Where’s the moat?</b>')]
 EMPH_DESC = {
     'break': [('My first public project.', '<em>My first public project.</em>')],
     'gnu-c-language-manual': [('GNU C Language Intro and Reference', '<em>GNU C Language Intro and Reference</em>')],
     'Discovering Emacs': [('lesser-known features', '<em>lesser-known</em> features')],
-    'Agent cockpit': [('Several Claude Code agents', '<b>Several Claude Code agents</b>')],
-    'agent-mirror': [('Every running agent on my phone', '<b>Every running agent on my phone</b>')],
-    'notes-mirror': [('My project notes on my phone', '<b>My project notes on my phone</b>')],
-    'reviewer': [('readable pages', '<b>readable pages</b>')],
 }
 def emph(text, pairs):
     for a, b in pairs:
@@ -446,9 +425,14 @@ def readme(base):
 
 <p>{emph(INTRO, EMPH_INTRO)}</p>
 
-<h2>{S1[0]} · {S1[1]}</h2>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="{base}quote-dark.svg">
+<img src="{base}quote-light.svg" alt="{html.escape(QUOTE_ALT)}">
+</picture>
 
-<p>{emph(S1[2], EMPH_S1)}</p>
+<h2>{S1[0]}</h2>
+
+<p>{emph(S1[1], EMPH_S1)}</p>
 
 {table('hand')}
 
@@ -456,7 +440,7 @@ def readme(base):
 
 <p>{emph(S2[2], EMPH_S2)}</p>
 
-{table('agents')}
+{img('next.svg', 'A large question mark, engraved in one spiral')}
 
 <hr>
 

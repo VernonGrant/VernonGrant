@@ -20,10 +20,11 @@ It needs only Python 3 and works offline. The one font it embeds (an IBM Plex Mo
 ## How the README is laid out
 
 - All words are real text: the `<h1>` headline, intro, `<h2>` section headings, each card's number/year/stars, name and description, and the footer. Only the drawings are images. Keep it that way so the profile can be searched, copied and read by screen readers.
+- The one exception is the Steve Jobs quote under the intro: a typeset image in a `<picture>` (`profile/quote-light.svg` / `quote-dark.svg`, transparent, chosen by `prefers-color-scheme`), with the full quote in its `alt`. It's set in IBM Plex Serif (OFL, licence beside the subsets). Its lines are broken by hand in `QUOTE`. If the words change, re-break them and re-subset the three `ibm-plex-serif-*.woff2` files to the new characters (`pyftsubset … --text=… --flavor=woff2`, needs `fonttools` and `brotli`; the build itself doesn't).
 - Projects sit in a two-column `<table>`, two cards per row. A lone last card gets an empty `<td>` beside it.
 - Project names are plain bold, not links, so they stay black (white in dark mode). Private repos (`PRIVATE`) are never linked anywhere.
 - Emphasis is applied by the `EMPH_*` lists, not written into the copy. Bold marks the main claims, italics the quieter asides and the book title. Each pair must match the text exactly; the script fails loudly if it doesn't.
-- The split is by method, not identity: **Made by hand · 2013–2025** and **Made with agents · 2026 →**. Agent tools have no public repo, so they show a status (`In use`, `In progress`, `Ongoing`) instead of stars.
+- Two sections: **2013–2025** (projects made by hand, as cards) and **Made with agents · 2026 →**, which has no cards, only one wide engraved question mark (`profile/next.svg`, drawn by `d_ask()` on an 800 × 464 plate set in `SIZE`).
 
 ## The drawing effect: spiral engraving
 
@@ -61,6 +62,6 @@ Tuning, all in `build.py`:
    - `pl`, `bg`, `g1`: knock-outs (cut the spiral back to faint).
 
    Keep diagrams abstract and precise, like an architect's or engineer's drawing. No cartoon objects.
-2. Add it to `DRAW`, and to `PAST` or `FUT`. For `PAST`, also add the repo name to `PAST_LINKS`, and the key to `PRIVATE` if the repo isn't public.
+2. Add it to `DRAW` and `PAST`, the repo name to `PAST_LINKS`, and the key to `PRIVATE` if the repo isn't public.
 3. Optionally set a `FOCUS` centre.
 4. Run the build, look at the result in both GitHub themes, and commit `README.md`, `profile/` and `profile/src/build.py` together on `blog`.

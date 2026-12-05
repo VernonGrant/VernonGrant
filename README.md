@@ -2,7 +2,12 @@
 
 <p>I’ve been making software since 2013, most of it <b>for the love of it</b>: Emacs packages, colour themes, small C tools, a podcast about Emacs. <em>In 2026 the way I work changed.</em> AI agents write most of the code now. What’s left is what mattered all along: <b>deciding what’s worth making, and not letting it go until it’s great.</b></p>
 
-<h2>Made by hand · 2013–2025</h2>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="profile/quote-dark.svg">
+<img src="profile/quote-light.svg" alt="“There’s lots of ways to be, as a person. And some people express their deep appreciation in different ways. But one of the ways that I believe people express their appreciation to the rest of humanity is to make something wonderful and put it out there. And you never meet the people. You never shake their hands. You never hear their story or tell yours. But somehow, in the act of making something with a great deal of care and love, something’s transmitted there. And it’s a way of expressing to the rest of our species our deep appreciation. So we need to be true to who we are and remember what’s really important to us.” — Steve Jobs · Apple employee meeting · October 23, 2007">
+</picture>
+
+<h2>2013–2025</h2>
 
 <p>Tools I wanted to exist. <em>Every line typed myself.</em></p>
 
@@ -131,62 +136,9 @@ Maths lessons in Guile Scheme, compiled to WASM with Hoot.
 
 <h2>Made with agents · 2026 →</h2>
 
-<p>Agents write the lines. <b>I decide what gets made</b>, and hold it to <em>a high standard</em>.</p>
+<p>Agents write the code. <em>Everyone has agents.</em> <b>Where’s the moat?</b></p>
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<img src="profile/013-cockpit.svg" alt="Illustration for Agent cockpit">
-<br>
-<sub>013 · In use</sub>
-<br>
-<b>Agent cockpit</b>
-<br>
-<b>Several Claude Code agents</b> running side by side in Emacs, with one overview of all of them.
-</td>
-<td width="50%" valign="top">
-<img src="profile/014-mirror.svg" alt="Illustration for agent-mirror">
-<br>
-<sub>014 · In use</sub>
-<br>
-<b>agent-mirror</b>
-<br>
-<b>Every running agent on my phone</b>: read, prompt, approve, start and stop.
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<img src="profile/015-notes.svg" alt="Illustration for notes-mirror">
-<br>
-<sub>015 · In use</sub>
-<br>
-<b>notes-mirror</b>
-<br>
-<b>My project notes on my phone</b>, saved back through Emacs.
-</td>
-<td width="50%" valign="top">
-<img src="profile/016-reviewer.svg" alt="Illustration for reviewer">
-<br>
-<sub>016 · In use</sub>
-<br>
-<b>reviewer</b>
-<br>
-Turns AI explanations of code into <b>readable pages</b>, with the real code beside them.
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<img src="profile/017-think.svg" alt="Illustration for think-theme.el">
-<br>
-<sub>017 · 2026 · Ongoing</sub>
-<br>
-<b>think-theme.el</b>
-<br>
-Still being refined. Continues 008.
-</td>
-<td width="50%"></td>
-</tr>
-</table>
+<img src="profile/next.svg" alt="A large question mark, engraved in one spiral">
 
 <hr>
 
