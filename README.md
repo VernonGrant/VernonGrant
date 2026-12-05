@@ -1,8 +1,8 @@
 <h1>Engineer was the job title.<br>Making was always the job.</h1>
 
-<p>I’ve been making software since 2013, most of it <b>for the love of it</b>: Emacs packages, colour themes, small C tools, a podcast about Emacs. <em>In 2025 the way I work changed.</em> AI agents write most of the code now. What’s left is what mattered all along: <b>deciding what’s worth making, and not letting it go until it’s great.</b></p>
+<p>I’ve been making software since 2013, most of it <b>for the love of it</b>: Emacs packages, colour themes, small C tools, a podcast about Emacs. <em>In 2026 the way I work changed.</em> AI agents write most of the code now. What’s left is what mattered all along: <b>deciding what’s worth making, and not letting it go until it’s great.</b></p>
 
-<h2>Made by hand · 2013–2024</h2>
+<h2>Made by hand · 2013–2025</h2>
 
 <p>Tools I wanted to exist. <em>Every line typed myself.</em></p>
 
@@ -129,7 +129,7 @@ Maths lessons in Guile Scheme, compiled to WASM with Hoot.
 </tr>
 </table>
 
-<h2>Made with agents · 2025 →</h2>
+<h2>Made with agents · 2026 →</h2>
 
 <p>Agents write the lines. <b>I decide what gets made</b>, and hold it to <em>a high standard</em>.</p>
 
